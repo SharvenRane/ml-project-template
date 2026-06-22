@@ -1,0 +1,24 @@
+# A regression variant. Same template, different task and model output.
+
+seed: 1
+task: regression
+
+data:
+  n_samples: 256
+  n_features: 6
+  val_fraction: 0.25
+
+model:
+  name: linear
+
+optim:
+  lr: 0.05
+  weight_decay: 0.0
+
+train:
+  epochs: 40
+  batch_size: 32
+
+log:
+  level: INFO
+  every: 10

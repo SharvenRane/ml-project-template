@@ -1,21 +1,28 @@
-# Default configuration for ml-project-template
-backbone: efficientnet_b4
-pretrained: true
-num_classes: 2
-img_size: 224
-batch_size: 32
-num_workers: 4
-lr: 1.0e-4
-weight_decay: 1.0e-2
-epochs: 50
-experiment_name: ml-project-template
+# Default configuration for the toy classification task.
+# Override any value from the command line, for example:
+#   python -m mlproject.run --config configs/default.yaml optim.lr=0.01 train.epochs=10
 
-# update 5
+seed: 0
+task: classification
 
-# update 8
+data:
+  n_samples: 256
+  n_features: 8
+  n_classes: 3
+  val_fraction: 0.25
 
-# update 10
+model:
+  name: mlp
+  hidden_sizes: [16]
 
-# update 12
+optim:
+  lr: 0.05
+  weight_decay: 0.0
 
-# update 14
+train:
+  epochs: 25
+  batch_size: 32
+
+log:
+  level: INFO
+  every: 5
